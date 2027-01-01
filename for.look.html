@@ -1,8 +1,7 @@
-<!DOCTYPE html><html lang=de><meta charset=utf-8><title>LOOK.ER</title><body style="background:#000;color:#0f0;font-family:Consolas;padding:20px">
-<h2 style=color:#6cf>LOOK.ER (((WIEIMMER)))</h2>
-<a href=look.html style=color:#6cf>look</a> · <a href=look.er.html style=color:#6cf>look.er</a> · <a href=lookesten.html style=color:#6cf>lookesten</a> · <a href=root.html style=color:#6cf>ROOT</a>
-<pre>look = Ausweis sehen\nlook.er = Module sehen</pre><ul id=u></ul><pre id=o>UNKNOWN</pre><script>
-let mods=['root.html','index.html','ID.html','check.html','ui.nc.html','djinn.html'];
+<!DOCTYPE html><html lang=de><meta charset=utf-8><title>for.look.html</title><body style="background:#000;color:#0f0;font-family:Consolas;padding:20px">
+<h2 style=color:#6cf>FOR.LOOK · LOOK.ER (((WIEIMMER)))</h2><a href=look.html style=color:#6cf>look</a> · <a href=for.look.html style=color:#6cf>for.look</a> · <a href=rew.look.html style=color:#6cf>rew.look</a> · <a href=ROOT.html style=color:#6cf>ROOT</a>
+<pre>for = vorwärts sehen\nerste 12</pre><ul id=u></ul><pre id=o>UNKNOWN</pre><script>
+let mods=["ID.html", "LICENSE", "README.md", "ROOT.html", "RUN.html", "UI.NC.html", "atomic.sein.html", "check.html", "coordinat.cs", "djinn.html", "for.look.html", "index.html"];
 (async()=>{let z=[];for(let m of mods){try{let r=await fetch(m);z.push((r.ok?'✔ ':'UNKNOWN HTTP '+r.status+' ')+m)}catch(e){z.push('UNKNOWN '+m)}}
 u.innerHTML=z.map(x=>'<li>'+x+'</li>').join('');o.textContent=z.filter(x=>x[0]=='✔').length+'/'+z.length+' gesehen · Rest UNKNOWN'})()
 </script></body></html>

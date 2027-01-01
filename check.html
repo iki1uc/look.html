@@ -1,0 +1,19 @@
+
+
+<!DOCTYPE html><html lang="de"><meta charset="utf-8"><title>verify.html</title><body><h1>verify</h1>
+<label>RESPO <input id="RESPO"></label><label>ANKER <input id="ANKER"></label><label>HOME <input id="HOME"></label><label>MITTE <input id="MITTE"></label><label>MODUS <input id="MODUS"></label>
+<button onclick="pruef()">PRÜFEN</button><pre id="out"></pre><script>
+async function pruef(){let out=document.getElementById('out'),t;
+try{let r=await fetch('id.html');if(!r.ok)throw 0;t=await r.text()}catch(e){out.textContent='UNKNOWN · id.html nicht lesbar';return}
+let doc=new DOMParser().parseFromString(t,'text/html'),pre=doc.querySelector('#ausweis,pre');
+if(!doc.body.textContent.includes('🪪')||!pre){out.textContent='HALT · kein Ausweis';return}
+let txt=pre.textContent,ist={};
+for(let line of txt.split(/\n/)){let m=line.match(/^\s*(RESPO|ANKER|HOME|MITTE|MODUS):\s*(.+)$/);if(m)ist[m[1]]=m[2].trim()}
+if(ist.HOME){let m=ist.HOME.match(/^(\d+)\s*·\s*MITTE:\s*(\d+)$/);if(m){ist.HOME=m[1];ist.MITTE=m[2]}}
+let felder=['RESPO','ANKER','HOME','MITTE','MODUS'];
+if(felder.every(k=>!document.getElementById(k).value.trim())){out.textContent='HALT · Felder leer';return}
+for(let k of felder){let soll=document.getElementById(k).value.trim();
+ if(!ist[k]){out.textContent='HALT · '+k+' fehlt';return}
+ if(soll!==ist[k]){out.textContent='HALT · '+k+' ist '+ist[k]+' soll '+soll;return}}
+out.textContent='BESTÄTIGT'}
+</script></body></html>

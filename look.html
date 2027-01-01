@@ -1,27 +1,6 @@
-
-Look
-<!DOCTYPE html><html lang=de><head><meta charset=utf-8><title>LOOK (((WIEIMMER)))</title><style>
-body{background:#000;color:#0f0;font-family:Consolas,monospace;padding:20px}h2,h3{color:#6cf}pre{background:#111;border:1px solid #333;padding:12px}a{color:#6cf}li{margin-bottom:6px}.ok{color:#0f0}.warn{color:#ff0}.err{color:#f00}td{border:1px solid #333;padding:6px}
-</style></head><body><h2>LOOK INDEX</h2>
-<section><b>ID:</b> LOOK<br><b>instance:</b> iki1uc<br><b>master:</b> MASTER-KERN<br><b>status:</b> <span id=s class=warn>UNKNOWN</span>
-<pre>KONSTELLATION = TMP / ROM / NC
-FREQ = 12e
-6D = D1
-360° = Routing-Sequenz
-LOOK = Sichtbarkeit / Ausweis
-READY = erst nach Prüfung</pre></section><hr>
-<h3>Module</h3><ul>
-<li>◉ <a href=root.html>ROOT</a> — Dach</li><li>◉ <a href=index.html>INDEX</a> — Start</li>
-<li>◉ <a href=ID.html>ID</a> — Ausweis</li><li>◉ <a href=check.html>CHECK</a> — Verify</li>
-<li>◉ <a href=ui.nc.html>UI.NC</a> — 7 Schritte</li><li>◉ <a href=djinn.html>DJINN</a> — Bezug wandeln</li></ul><hr>
-<h3>Ausweis</h3><div id=o>lädt… UNKNOWN</div><script>
-(async()=>{let r;for(const n of['ID.html','id.html']){try{r=await fetch(n);if(r.ok)break}catch(e){}}
-if(!r||!r.ok){s.textContent='UNKNOWN';return o.textContent='UNKNOWN · ID.html '+(r?'HTTP '+r.status:'nicht lesbar')}
-let doc=new DOMParser().parseFromString(await r.text(),'text/html'),p=doc.querySelector('#ausweis,pre');
-if(!doc.body.textContent.includes('🪪')||!p){s.textContent='HALT';s.className='err';return o.textContent='HALT · kein Ausweis'}
-let c=p.cloneNode(true);c.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));o.innerHTML='';
-let t=document.createElement('table');
-for(let l of c.textContent.split(/\r?\n/)){let m=l.match(/^\s*([A-Z]+):\s*(.+)$/);if(!m)continue;
-let tr=t.insertRow();tr.insertCell().textContent=m[1];tr.insertCell().textContent=m[2].trim()}
-o.append(t);s.textContent='GESEHEN';s.className='ok'})().catch(()=>o.textContent='UNKNOWN · ID.html nicht lesbar')
-</script></body></html>
+<!DOCTYPE html><html lang="de"><meta charset="utf-8"><title>look.html</title><body><h1>look</h1><div id="out">lädt…</div>
+<script>fetch('id.html').then(r=>r.text()).then(t=>{
+ if(!t.includes('🪪')){out.textContent='HALT · kein Ausweis';return}
+ let lines=[...t.matchAll(/(RESPO|ANKER|HOME|MITTE|MODUS):\s*([^\n<]+)/g)];
+ out.innerHTML='<table>'+lines.map(m=>'<tr><td>'+m[1]+'</td><td>'+m[2].replace(/</g,'&lt;')+'</td></tr>').join('')+'</table>';
+}).catch(()=>out.textContent='HALT · id.html fehlt')</script></body></html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>look.html</title>
+<body>
+<h1>look</h1>
+<div id="out">lädt…</div>
+<script>
+const out=document.getElementById('out');
+fetch('id.html').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(t=>{
+ const doc=new DOMParser().parseFromString(t,'text/html'),pre=doc.querySelector('#ausweis, pre');
+ if(!doc.body.textContent.includes('🪪')||!pre){out.textContent='HALT · kein Ausweis';return}
+ const table=document.createElement('table');
+ for(const line of pre.textContent.split(/\r?\n/)){const m=line.match(/^\s*([A-Z]+):\s*(.+)$/);if(!m)continue;
+  const tr=document.createElement('tr'),a=document.createElement('td'),b=document.createElement('td');
+  a.textContent=m[1];b.textContent=m[2].trim();tr.append(a,b);table.append(tr)}
+ out.replaceChildren(table);
+}).catch(()=>{out.textContent='UNKNOWN · id.html nicht lesbar'});
+</script>
+</body>
+</html>

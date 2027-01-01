@@ -1,0 +1,17 @@
+<!doctype html><html lang=de><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>NC ROOT · LOOK</title>
+<style>body{background:#000;color:#eee;font:15px Arial;margin:20px}h1 b{color:#b6ff00}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.c{background:#fff;color:#111;border-radius:14px;padding:16px}.c label{display:block;margin:7px 0}.d{background:#1c1f22;color:#eee}button{background:#b6ff00;border:0;border-radius:20px;padding:8px 14px;margin:4px;font-weight:bold}pre{white-space:pre-wrap}</style>
+<h1><b>NC</b> ROOT</h1><p>PASS · NEIN · UNKNOWN · ◉ SPRUNG · D:\10\q.tom\test\look.html</p>
+<div class=g><section class=c><h2>Dateien</h2><label><input type=checkbox> <a href="NC-aktuell-1x.txt">NC-aktuell-1x.txt</a></label><label><input type=checkbox> <a href="atomic.sein.html">atomic.sein.html</a></label><label><input type=checkbox> <a href="check.html">check.html</a></label><label><input type=checkbox> <a href="coordinat.cs">coordinat.cs</a></label><label><input type=checkbox> <a href="ID.html">ID.html</a></label><label><input type=checkbox> <a href="index.html">index.html</a></label><label><input type=checkbox> <a href="LICENSE">LICENSE</a></label><label><input type=checkbox> <a href="neucity.js">neucity.js</a></label><label><input type=checkbox> <a href="oldcity.js">oldcity.js</a></label><label><input type=checkbox> <a href="README.md">README.md</a></label><label><input type=checkbox> <a href="ROOT.html">ROOT.html</a></label><label><input type=checkbox> <a href="RUN.html">RUN.html</a></label><label><input type=checkbox> <a href="sub.html">sub.html</a></label><label><input type=checkbox> <a href="sure.html">sure.html</a></label><label><input type=checkbox> <a href="UI.NC.html">UI.NC.html</a></label><label><input type=checkbox> <a href="vol.1.html">vol.1.html</a></label><label><input type=checkbox> <a href="vol.2.html">vol.2.html</a></label><label><input type=checkbox> <a href="vol.ID.html">vol.ID.html</a></label></section>
+<section class=c><h2>Status</h2><p>ROOT16 exakt</p><p>SC UNKNOWN</p><p>QC UNKNOWN</p><p>Browser UNKNOWN</p><pre id=live>UNKNOWN</pre></section>
+<section class=c><h2>Aktionen</h2><button data-run="sprung">sprung</button><button data-run="next">next</button><button data-run="nc">nc</button><button data-run="geo">geo</button><button data-run="physik">physik</button><button data-run="dyn">dyn</button><button data-run="sure">sure</button><button data-run="zen">zen</button><button data-run="hardware">hardware</button><button data-run="neo">neo</button></section>
+<section class="c d"><h2>Link-Check</h2><button onclick=check()>PRÜFEN</button><pre id=log>UNKNOWN</pre></section></div>
+<script src=sprung.js></script><script>
+let so=null;const live=document.getElementById('live');
+async function check(){log.textContent='';for(let a of document.querySelectorAll('a[href]')){let u=a.getAttribute('href');
+try{let r=await fetch(u,{method:'HEAD'});log.textContent+=u+' '+(r.ok?'PASS erreichbar':r.status==404?'NEIN 404':'UNKNOWN '+r.status)+'\n'}
+catch(e){log.textContent+=u+' UNKNOWN\n'}}}
+document.querySelectorAll('[data-run]').forEach(b=>b.onclick=()=>{let n=b.dataset.run;
+if(n=='sprung'){if(typeof SPRUNG!='function')return live.textContent='UNKNOWN SPRUNG';so=SPRUNG(9);live.textContent=JSON.stringify(so)}
+else if(n=='next')live.textContent=so?'next '+so.next:'UNKNOWN zuerst SPRUNG';
+else live.textContent='UNKNOWN '+n+' Modul nicht gelesen'});
+</script></html>

@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="de"><meta charset="utf-8"><title>look.html</title><body><h1>look</h1><div id="out">lädt…</div>
+<script>fetch('id.html').then(r=>r.text()).then(t=>{
+ if(!t.includes('🪪')){out.textContent='HALT · kein Ausweis';return}
+ let lines=[...t.matchAll(/(RESPO|ANKER|HOME|MITTE|MODUS):\s*([^\n<]+)/g)];
+ out.innerHTML='<table>'+lines.map(m=>'<tr><td>'+m[1]+'</td><td>'+m[2].replace(/</g,'&lt;')+'</td></tr>').join('')+'</table>';
+}).catch(()=>out.textContent='HALT · id.html fehlt')</script></body></html>

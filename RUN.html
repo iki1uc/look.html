@@ -1,0 +1,48 @@
+
+
+<!DOCTYPE html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>run.html</title>
+<style>body{background:#050805;color:#eaf5ec;font:15px/1.6 ui-monospace,monospace;max-width:920px;margin:auto;padding:16px}button{padding:10px;margin:4px;background:#122016;color:#eaf5ec;border:1px solid #2a4}pre{white-space:pre-wrap;background:#0d150e;padding:10px}.grid{display:grid;grid-template-columns:repeat(9,1fr);gap:2px}.c{aspect-ratio:1;background:#111;display:grid;place-items:center;cursor:pointer}.c.on{background:#14532d}.c.home{outline:2px solid #ffd11a}body.hell{background:#f5f5e8;color:#111}body.hell pre{background:#fff;color:#111}</style>
+<h1>◉ run · Atom & Element · NC</h1>
+<p>◉ Atom Kern · Element Verbindung · Primary führt · Secondary stützt · Master Takt · Slave Feedback, darf HALT</p><p>Genommen wie gegeben → geformt → weitergegeben. Name = Funktion.</p>
+<table border=1 cellpadding=6><tr><th>gegeben</th><th>genommen</th><th>Funktion</th></tr>
+<tr><td>ui.nc.html</td><td>UI</td><td>7 Schritte</td></tr><tr><td>ID.html / id.html</td><td>ID</td><td>Ausweis, fetch Fallback beide</td></tr>
+<tr><td>check.html</td><td>CHECK</td><td>verify, r.ok, DOMParser</td></tr><tr><td>index.html / look.html</td><td>LOOK</td><td>zeigen, textContent</td></tr></table>
+<pre>NC.RUN = Ausführung · ATOMIC = Sein · ID = Identität · CHECK = Wahrheit · LOOK = Sichtbarkeit · ZEUGE = Beleg
+RUN koordiniert, besitzt nicht: atomic.sein / ui.nc / id / check / look behalten Funktion</pre><h2>Stage · Schicht · Schach-Bauer</h2><div class="grid" id="g"></div>
+<p>HOME 40 (0-basiert, D5) gelb · MITTE 41 · W/↑ −9 · S/↓ +9 · Klick = 1 Zug, Zeuge ADD</p>
+<button id="eye" onclick="tog('eye')">EYE CLOSED</button><button id="brain" onclick="tog('brain')">BRAIN CLOSED</button>
+<button id="hell" onclick="document.body.classList.toggle('hell');this.textContent=document.body.classList.contains('hell')?'MANN · DUNKEL':'HELL';log('LICHT '+(document.body.classList.contains('hell')?'HELL':'MANN DUNKEL'))">HELL</button><button onclick="alle()">ALLE PRÜFEN</button>
+<h2>ai.org / DeepSeek · ackern</h2><pre>AUFTRAG an DeepSeek:
+1. Nur gegebene Dateien lesen, Namen nicht umdeuten: ui.nc.html ID.html check.html index.html look.html
+2. Jeden Einwand als Feature bauen: Test + PASS/NEIN/UNKNOWN, kein Fake-PASS
+3. Mathematik: Quersumme vs digitale Wurzel trennen, HOME 40 nur mit Konvention
+4. Physik: Zone = Loslass-Punkt, pointercancel = zurück home, 1 ID = 1 Versuch
+5. Stage/Schicht: Schritt 6 kein HALT, HALT erst nach Q1-Q4
+6. EYE CLOSED = UNKNOWN, BRAIN CLOSED = HALT, beide OPEN = ENTSCHIEDEN
+7. Rückgabe nur: gebaut? getestet? UNKNOWN was? Datei Name.</pre><pre id="out">nicht gelaufen · UNKNOWN</pre><ol id="log"></ol>
+<script>
+const $=id=>document.getElementById(id),log=t=>{let li=document.createElement('li');li.textContent=t;$('log').append(li)};
+let pos=40;const g=$('g');
+for(let i=0;i<81;i++){let c=document.createElement('div');c.className='c'+(i==40?' home':'');c.textContent=i;
+ c.onclick=()=>{let d=i-pos;if(![1,-1,9,-9].includes(d)||(Math.abs(d)==1&&Math.floor(i/9)!=Math.floor(pos/9))){log('NEIN Zug '+pos+'→'+i+' kein Bauer-Schritt');return}
+  pos=i;draw();log('ZUG → '+i+' '+(i==40?'HOME':i==41?'MITTE':''))};g.append(c)}
+function draw(){[...g.children].forEach((c,i)=>c.classList.toggle('on',i==pos))}draw();
+document.addEventListener('keydown',e=>{let d={w:-9,s:9,a:-1,d:1,ArrowUp:-9,ArrowDown:9,ArrowLeft:-1,ArrowRight:1}[e.key];
+ if(d!==undefined&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){let n=pos+d;if(n>=0&&n<81&&!(Math.abs(d)==1&&Math.floor(n/9)!=Math.floor(pos/9))){pos=n;draw();log('TASTE → '+n)}}});
+const qs=n=>{while(n>9)n=[...String(n)].reduce((a,c)=>a+ +c,0);return n};
+function parseID(t){let doc=new DOMParser().parseFromString(t,'text/html'),pre=doc.querySelector('#ausweis,pre');
+ if(!doc.body.textContent.includes('🪪')||!pre)return null;let ist={};
+ for(let line of (()=>{let c=pre.cloneNode(true);c.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));return c.textContent})().split(/\r?\n/)){let m=line.match(/^\s*(RESPO|ANKER|HOME|MITTE|MODUS):\s*(.+)$/);if(m)ist[m[1]]=m[2].trim()}
+ let m=(ist.HOME||'').match(/^(\d+)\s*·\s*MITTE:\s*(\d+)$/);if(m){ist.HOME=m[1];ist.MITTE=m[2]}return ist}
+async function alle(){let r=[];
+ r.push(['9×40°=360',9*40==360],['9×81=729',9*81==729],['digitale Wurzel 729/999/99/9',[729,999,99,9].every(n=>qs(n)==9)],
+ ['parseID null ohne Ausweis',parseID('<p>x</p>')===null],['HOME40 D5',(5-1)*9+4==40],['ANKER bleibt ganz',(parseID('<h1>🪪</h1><pre>ANKER: A01 S01 D4 · STABIL\nHOME: 40 · MITTE: 41</pre>')||{}).ANKER=='A01 S01 D4 · STABIL']);
+ let id='UNKNOWN';
+ for(const n of ['ID.html','id.html']){try{let f=await fetch(n);if(f.ok){id=n+' HTTP '+f.status;break}id=n+' HTTP '+f.status}catch(e){id='UNKNOWN file://'}}
+ let ok=r.every(x=>x[1]),fileOk=/HTTP 200/.test(id);
+ $('out').textContent=r.map(x=>(x[1]?'PASS ':'NEIN ')+x[0]).join('\n')+'\nID fetch: '+id+'\n'+'\nAusführung: '+(eye&&brain?'AUSGEFÜHRT':'HALT · EYE/BRAIN nicht beide OPEN')+'\nMathe: '+(ok?'BESTÄTIGT':'HALT')+' · Datei: '+(fileOk?'BESTÄTIGT':'UNKNOWN')+' · Gesamt: '+(ok&&fileOk?'BESTÄTIGT · HALT = ZIEL':ok?'UNKNOWN':'HALT');
+ log('PRÜFEN Mathe '+(ok?'BESTÄTIGT':'HALT')+' Datei '+(fileOk?'BESTÄTIGT':'UNKNOWN')+' · ID '+id)}
+let eye=false,brain=false;function tog(w){if(w=='eye')eye=!eye;else brain=!brain;$(w).textContent=w.toUpperCase()+' '+((w=='eye'?eye:brain)?'OPEN':'CLOSED');log(w.toUpperCase()+' '+((w=='eye'?eye:brain)?'OPEN':'CLOSED')+' · '+(eye&&brain?'ENTSCHIEDEN':!eye?'UNKNOWN':'HALT'))}
+log('START atomic.sein ctrl.ler · ALT bleibt Zeuge');
+</script></html>

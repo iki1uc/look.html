@@ -1,0 +1,34 @@
+
+
+<!DOCTYPE html><html lang="de"><meta charset="utf-8"><title>7schritte.nc.html</title>
+<style>body{background:#050805;color:#eaf5ec;font:15px/1.6 ui-monospace,monospace;max-width:900px;margin:auto;padding:16px}textarea{width:100%;height:80px;background:#111;color:#fff}button{padding:10px;margin:4px}pre{white-space:pre-wrap;background:#0d150e;padding:10px}</style>
+<h1>7 Schritte</h1><div id="felder"></div>
+<button onclick="alle()">ALLE 7</button><span id="btns"></span><pre id="out">nicht gelaufen</pre>
+<script>
+let namen=['Datei 1','Datei 2','Datei 3','PX'],step=0,state={};
+felder.innerHTML=namen.map((n,i)=>`<label>${n}<textarea id="f${i}"></textarea></label><input type="file" onchange="lade(this,${i})">`).join('');
+btns.innerHTML=['NIMM','SPLIT','DOPPEL WEG','ORDNEN','KOPF','FUSS','PRÜFEN'].map((n,i)=>`<button id="b${i}" onclick="run(${i})">${i+1} ${n}</button>`).join('');
+function lade(inp,i){[...inp.files].forEach(f=>f.text().then(t=>document.getElementById('f'+i).value+=t))}
+function qs(n){while(n>9)n=[...String(n)].reduce((a,c)=>a+ +c,0);return n}
+function run(i){if(i!==step){out.textContent='HALT · Reihenfolge, erst Schritt '+(step+1);return}
+ if(i==0)state.raw=namen.map((n,j)=>({quelle:n,text:document.getElementById('f'+j).value}));
+ if(i==1)state.lines=state.raw.flatMap(r=>r.text.split(/\n/).map(s=>s.trim()).filter(Boolean).map(s=>({s,q:r.quelle})));
+ if(i==2){let seen=new Set();state.dup=0;state.dupQ={};state.uniq=[];
+   for(let l of state.lines){if(seen.has(l.s)){state.dup++;state.dupQ[l.q]=(state.dupQ[l.q]||0)+1}else{seen.add(l.s);state.uniq.push(l)}}}
+ if(i==3){let ord=['q.','h.','b.','t.','mys.'];let g=l=>{let k=ord.findIndex(p=>l.s.startsWith(p));return k<0?99:k};
+   state.org=[];for(let k of [0,1,2,3,4,99])for(let l of state.uniq)if(g(l)==k)state.org.push(l); // stabil, kein sort()
+   state.reorg=[...state.org].reverse()}
+ if(i==4)state.kopf=[729,999,99,9].map(n=>n+' iterierte Quersumme '+qs(n));
+ if(i==5){let h=0;for(let c of state.org.map(l=>l.s).join('\n'))h=(h*31+c.charCodeAt(0))>>>0;
+   state.fuss='ZEUGE '+h.toString(16).padStart(8,'0')+' · HALT = ZIEL'}
+ if(i==6){let quant=state.org.length,qi=new Set(state.org.map(l=>l.q)).size;
+   state.q=[quant>0,qi>0,new Set(state.org.map(l=>l.s)).size==quant,state.org.every(l=>l.q)];
+   state.qtxt=state.q.map((v,j)=>'Q'+(j+1)+' '+(v?'PASS':'NEIN')).join(' · ')}
+ step++;zeige()}
+function alle(){while(step<7)run(step)}
+function zeige(){out.textContent='Schritt '+step+'/7\n'+
+ (state.lines?'Zeilen '+state.lines.length+'\n':'')+
+ (state.uniq?'Doppel weg '+state.dup+' je Quelle '+JSON.stringify(state.dupQ)+' Rest '+state.uniq.length+'\n':'')+
+ (state.org?'ORG\n'+state.org.map(l=>l.s+' ['+l.q+']').join('\n')+'\nREORG\n'+state.reorg.map(l=>l.s).join('\n')+'\n':'')+
+ (state.kopf?'KOPF\n'+state.kopf.join('\n')+'\n':'')+(state.fuss?state.fuss+'\n':'')+(state.qtxt||'')}
+</script></html>

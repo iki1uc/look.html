@@ -5,7 +5,7 @@
 <button onclick=go()>WANDLEN</button><pre id=o>UNKNOWN</pre><script>
 const bezug=['HOME','MITTE','ANKER','TAKT','ZONE','PIPE','STAGE','ZEUGE','ENERGIE','MEER'];
 function go(){let z=[...t.value.matchAll(/\d+/g)].map(m=>+m[0]);if(!z.length)return o.textContent='UNKNOWN keine Zahl';
-o.textContent=z.map((n,i)=>{let b=bezug[i%bezug.length],q=n%9||9,r=(n*31+i)>>>0;
+o.textContent=z.map((n,i)=>{let b=bezug[i%bezug.length],q=n==0?0:1+(n-1)%9,r=(n*31+i)>>>0;
 return n+' → '+b+' · Wurzel '+q+' · Feld '+(n%81)+' · Zeile '+Math.floor((n%81)/9)+' · Energie '+(n*q)+' · Zeuge '+r.toString(16)}).join('\n')
 +'\nSUMME '+z.reduce((a,b)=>a+b,0)+' · MEER '+(z.length*z.reduce((a,b)=>a+b,0))+' · HALT erst nach Prüfung'}
 </script></body></html>

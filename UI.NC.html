@@ -20,10 +20,10 @@ function run(i){if(i!==step){out.textContent='HALT · Reihenfolge, erst Schritt 
    state.reorg=[...state.org].reverse()}
  if(i==4)state.kopf=[729,999,99,9].map(n=>n+' iterierte Quersumme '+qs(n));
  if(i==5){let h=0;for(let c of state.org.map(l=>l.s).join('\n'))h=(h*31+c.charCodeAt(0))>>>0;
-   state.fuss='ZEUGE '+h.toString(16).padStart(8,'0')+' · HALT = ZIEL'}
+   state.fuss='ZEUGE '+h.toString(16).padStart(8,'0')+' · Entscheidung erst Schritt 7'}
  if(i==6){let quant=state.org.length,qi=new Set(state.org.map(l=>l.q)).size;
    state.q=[quant>0,qi>0,new Set(state.org.map(l=>l.s)).size==quant,state.org.every(l=>l.q)];
-   state.qtxt=state.q.map((v,j)=>'Q'+(j+1)+' '+(v?'PASS':'NEIN')).join(' · ')}
+   state.qtxt=state.q.map((v,j)=>'Q'+(j+1)+' '+(v?'PASS':'NEIN')).join(' · ')+' · '+(state.q.every(Boolean)?'BESTÄTIGT · HALT = ZIEL':'HALT')}
  step++;zeige()}
 function alle(){while(step<7)run(step)}
 function zeige(){out.textContent='Schritt '+step+'/7\n'+

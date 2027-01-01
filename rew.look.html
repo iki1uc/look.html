@@ -1,8 +1,7 @@
-<!DOCTYPE html><html lang=de><meta charset=utf-8><title>LOOKESTEN</title><body style="background:#000;color:#0f0;font-family:Consolas;padding:20px">
-<h2 style=color:#6cf>LOOKESTEN (((WIEIMMER)))</h2>
-<a href=look.html style=color:#6cf>look</a> · <a href=look.er.html style=color:#6cf>look.er</a> · <a href=lookesten.html style=color:#6cf>lookesten</a> · <a href=root.html style=color:#6cf>ROOT</a>
-<pre>lookesten = alles sehen\nModule + JSON + JS</pre><ul id=u></ul><pre id=o>UNKNOWN</pre><script>
-let mods=['root.html','ROOT.html','index.html','ID.html','check.html','ui.nc.html','djinn.html','sprung.js','scan.respo.core.json','respo.bind.json','nc.respo.index.json1','score.core.json','nc.state.json','nc.vector.json','nc.tmp.index.json','nc.raw.json'];
+<!DOCTYPE html><html lang=de><meta charset=utf-8><title>rew.look.html</title><body style="background:#000;color:#0f0;font-family:Consolas;padding:20px">
+<h2 style=color:#6cf>REW.LOOK · LOOKESTEN (((WIEIMMER)))</h2><a href=look.html style=color:#6cf>look</a> · <a href=for.look.html style=color:#6cf>for.look</a> · <a href=rew.look.html style=color:#6cf>rew.look</a> · <a href=ROOT.html style=color:#6cf>ROOT</a>
+<pre>rew = rückwärts sehen\nalle 23, vol.ID → ID</pre><ul id=u></ul><pre id=o>UNKNOWN</pre><script>
+let mods=["vol.ID.html", "vol.3.html", "vol.2.html", "vol.1.html", "sure.html", "sub.html", "sprung.js", "rew.look.html", "oldcity.js", "neucity.js", "look.html", "index.html", "for.look.html", "djinn.html", "coordinat.cs", "check.html", "atomic.sein.html", "UI.NC.html", "RUN.html", "ROOT.html", "README.md", "LICENSE", "ID.html"];
 (async()=>{let z=[];for(let m of mods){try{let r=await fetch(m);z.push((r.ok?'✔ ':'UNKNOWN HTTP '+r.status+' ')+m)}catch(e){z.push('UNKNOWN '+m)}}
 u.innerHTML=z.map(x=>'<li>'+x+'</li>').join('');o.textContent=z.filter(x=>x[0]=='✔').length+'/'+z.length+' gesehen · Rest UNKNOWN'})()
 </script></body></html>

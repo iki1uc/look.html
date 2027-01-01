@@ -1,10 +1,8 @@
-
-
 <!DOCTYPE html><html lang="de"><meta charset="utf-8"><title>verify.html</title><body><h1>verify</h1>
 <label>RESPO <input id="RESPO"></label><label>ANKER <input id="ANKER"></label><label>HOME <input id="HOME"></label><label>MITTE <input id="MITTE"></label><label>MODUS <input id="MODUS"></label>
 <button onclick="pruef()">PRÜFEN</button><pre id="out"></pre><script>
 async function pruef(){let out=document.getElementById('out'),t;
-try{let r=await fetch('id.html');if(!r.ok)throw 0;t=await r.text()}catch(e){out.textContent='UNKNOWN · id.html nicht lesbar';return}
+try{let r=await fetch('ID.html');if(!r.ok)throw 0;t=await r.text()}catch(e){out.textContent='UNKNOWN · ID.html nicht lesbar';return}
 let doc=new DOMParser().parseFromString(t,'text/html'),pre=doc.querySelector('#ausweis,pre');
 if(!doc.body.textContent.includes('🪪')||!pre){out.textContent='HALT · kein Ausweis';return}
 let txt=pre.textContent,ist={};
@@ -16,4 +14,4 @@ for(let k of felder){let soll=document.getElementById(k).value.trim();
  if(!ist[k]){out.textContent='HALT · '+k+' fehlt';return}
  if(soll!==ist[k]){out.textContent='HALT · '+k+' ist '+ist[k]+' soll '+soll;return}}
 out.textContent='BESTÄTIGT'}
-</script></body></html>
+</script><p><a href=root.html>◉ ROOT</a> · <a href=djinn.html>DJINN</a></p></body></html>
